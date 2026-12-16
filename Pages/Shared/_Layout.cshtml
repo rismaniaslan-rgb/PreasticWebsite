@@ -1,0 +1,396 @@
+﻿<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title> @ViewData["Title"] Preastic </title>
+
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
+
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- Bootstrap RTL -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" />
+
+    <!-- Your Custom Theme -->
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico" />
+
+    <!-- Google 3D Model Viewer -->
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+</head>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        if (typeof tsParticles === 'undefined') return;
+
+        tsParticles.load("particles-bg", {
+            fpsLimit: 60,
+            particles: {
+                number: { value: 45, density: { enable: true, area: 1000 } },
+                color: { value: "#0056D6" },
+                shape: { type: "circle" },
+                opacity: { value: 0.3 },
+                size: { value: { min: 2, max: 5 } },
+                links: {
+                    enable: true,
+                    distance: 160,
+                    color: "#0056D6",
+                    opacity: 0.15,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 1.2,
+                    direction: "none",
+                    outModes: { default: "bounce" }
+                }
+            },
+            interactivity: {
+                events: {
+                    onHover: { enable: true, mode: "grab" },
+                    onClick: { enable: true, mode: "push" }
+                },
+                modes: {
+                    grab: { distance: 180, links: { opacity: 0.5 } },
+                    push: { quantity: 3 }
+                }
+            },
+            detectRetina: true
+        });
+    });
+</script>
+<!-- ===== UPLOAD LOADING OVERLAY ===== -->
+<div id="uploadOverlay" class="upload-overlay" aria-hidden="true">
+    <div class="upload-overlay-backdrop"></div>
+
+    <div class="upload-overlay-card">
+        <!-- Animated spinner ring -->
+        <div class="upload-spinner">
+            <div class="upload-spinner-ring"></div>
+            <div class="upload-spinner-ring upload-spinner-ring-2"></div>
+            <div class="upload-spinner-core">
+                <i class="fas fa-cloud-upload-alt"></i>
+            </div>
+        </div>
+
+        <!-- Text -->
+        <h4 class="upload-title">در حال آپلود اطلاعات</h4>
+        <p class="upload-subtitle">لطفاً چند لحظه منتظر بمانید...</p>
+
+        <!-- Animated dots -->
+        <div class="upload-dots">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</div>
+<!-- ===== EMAIL VERIFICATION MODAL ===== -->
+<div id="emailVerifyModal" class="evm-overlay" aria-hidden="true">
+    <div class="evm-backdrop"></div>
+
+    <div class="evm-card">
+        <!-- Close -->
+        <button type="button" class="evm-close" id="evmClose" aria-label="بستن">
+            <i class="fas fa-times"></i>
+        </button>
+
+        <!-- Icon -->
+        <div class="evm-icon">
+            <i class="fas fa-envelope-open-text"></i>
+        </div>
+
+        <h4 class="evm-title" id="evmTitle">تایید ایمیل</h4>
+        <p class="evm-subtitle" id="evmSubtitle">
+            برای تایید ایمیل خود، روی دکمه زیر کلیک کنید تا کد ۶ رقمی به شما ارسال شود.
+        </p>
+
+        <!-- Step 1: Send code -->
+        <div id="evmStepSend">
+            <button type="button" class="evm-btn-primary" id="evmSendBtn">
+                <i class="fas fa-paper-plane me-2"></i>ارسال کد تایید
+            </button>
+        </div>
+
+        <!-- Step 2: Enter code -->
+        <div id="evmStepVerify" style="display: none;">
+            <div class="evm-code-inputs" dir="ltr">
+                <input type="text" maxlength="1" inputmode="numeric" class="evm-code-box" data-index="0" />
+                <input type="text" maxlength="1" inputmode="numeric" class="evm-code-box" data-index="1" />
+                <input type="text" maxlength="1" inputmode="numeric" class="evm-code-box" data-index="2" />
+                <input type="text" maxlength="1" inputmode="numeric" class="evm-code-box" data-index="3" />
+                <input type="text" maxlength="1" inputmode="numeric" class="evm-code-box" data-index="4" />
+                <input type="text" maxlength="1" inputmode="numeric" class="evm-code-box" data-index="5" />
+            </div>
+
+            <button type="button" class="evm-btn-primary mt-3" id="evmVerifyBtn">
+                <i class="fas fa-check me-2"></i>تایید کد
+            </button>
+
+            <button type="button" class="evm-btn-link" id="evmResendBtn">
+                <i class="fas fa-redo me-1"></i>ارسال مجدد کد
+            </button>
+        </div>
+
+        <!-- Feedback -->
+        <div id="evmMessage" class="evm-message" style="display: none;"></div>
+    </div>
+</div>
+<body>
+    <!-- ===== AJAX ANTIFORGERY TOKEN (always available) ===== -->
+    <form id="__AjaxAntiForgeryForm" method="post" style="display:none;">
+        @Html.AntiForgeryToken()
+    </form>
+    <!-- ===== SCROLL PROGRESS BAR ===== -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- ===== PARTICLE BACKGROUND ===== -->
+<div id="particles-bg" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;"></div>
+
+    <!-- ===== ANIMATED BACKGROUND ===== -->
+<div class="bg-animation">
+    <div class="shape" style="width: 80px; height: 80px; top: 10%; left: 8%; animation-duration: 25s;"></div>
+    <div class="shape" style="width: 120px; height: 120px; top: 60%; left: 80%; animation-duration: 35s; animation-delay: -5s;"></div>
+    <div class="shape" style="width: 60px; height: 60px; top: 80%; left: 15%; animation-duration: 20s; animation-delay: -10s;"></div>
+    <div class="shape" style="width: 100px; height: 100px; top: 25%; left: 70%; animation-duration: 30s; animation-delay: -15s;"></div>
+    <div class="shape" style="width: 45px; height: 45px; top: 45%; left: 40%; animation-duration: 22s; animation-delay: -3s;"></div>
+    <div class="shape" style="width: 90px; height: 90px; top: 5%; left: 55%; animation-duration: 28s; animation-delay: -8s;"></div>
+</div>
+
+<!-- ===== NAVBAR (Minimal) ===== -->
+<nav class="navbar navbar-expand-lg navbar-premium sticky-top" id="mainNav">
+    <div class="container">
+
+        <!-- Logo -->
+        <a class="navbar-brand brand-logo" href="/">
+            <img src="/images/apple-touch-icon2.png" alt="پریستیک" height="80" />
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mx-auto nav-pills-group">
+
+                <li class="nav-item">
+                    <a class="nav-link nav-pill" href="/">
+                        <i class="fas fa-home"></i>
+                        <span>صفحه اصلی</span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link nav-pill" href="/Services">
+                        <i class="fas fa-cubes"></i>
+                        <span>خدمات</span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link nav-pill" href="/Quote">
+                        <i class="fas fa-calculator"></i>
+                        <span>درخواست قیمت</span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link nav-pill" href="/About">
+                        <i class="fas fa-circle-info"></i>
+                        <span>درباره ما</span>
+                    </a>
+                </li>
+
+            </ul>
+
+            <!-- ===== MINIMAL USER MENU ===== -->
+            @{
+                var userRole = Context.Session.GetString("UserRole");
+                var username = Context.Session.GetString("Username");
+            }
+
+            @if (!string.IsNullOrEmpty(userRole))
+            {
+                <!-- Logged in: [مدیریت] [username] [خروج] -->
+                <div class="user-menu-mini">
+                    @if (userRole == "Admin")
+                    {
+                        <a href="/Admin" class="mini-btn mini-btn-warning" title="پنل مدیریت">
+                            <i class="fas fa-cog"></i>
+                            <span>مدیریت</span>
+                        </a>
+                    }
+                    <a href="/Dashboard" class="mini-btn mini-btn-primary" title="پنل کاربری">
+                        <i class="fas fa-user-circle"></i>
+                        <span>@username</span>
+                    </a>
+                    <a href="/Logout" class="mini-btn mini-btn-danger" title="خروج">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>خروج</span>
+                    </a>
+                </div>
+            }
+            else
+            {
+                <!-- Not logged in: [ورود] [عضویت] -->
+                <div class="user-menu-mini">
+                    <a href="/Login" class="mini-btn mini-btn-primary">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span>ورود</span>
+                    </a>
+                    <a href="/Register" class="mini-btn mini-btn-outline">
+                        <i class="fas fa-user-plus"></i>
+                        <span>عضویت</span>
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</nav>
+    <!-- ===== MAIN CONTENT ===== -->
+    <main>
+        @RenderBody()
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="py-4 mt-5" style="background: #1E2329;">
+        <div class="container">
+            <div class="row align-items-center">
+
+                <!-- Left Column: Logo + Brand Name -->
+                <div class="col-md-4 mb-3 mb-md-0 text-center text-md-start">
+                    <div class="d-flex align-items-center justify-content-center justify-content-md-start gap-3">
+                        <img src="/images/logo.png" alt="پریستیک" height="100" style="max-height: 100px; width: auto;" />
+                        <div>
+                            <span class="fw-bold fs-5" style="color: #0056D6;">پریستیک</span>
+                            <p class="text-secondary small mb-0" style="color: #9CA3AF !important;">تبدیل ایده به واقعیت</p>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Right Column: Email & Copyright -->
+                <div class="col-md-8 text-center text-md-end">
+                    <span class="text-secondary small" style="color: #9CA3AF !important;">
+                        <i class="fas fa-envelope me-1"></i>
+                        <span dir="ltr">info@preastic.ir</span>
+                    </span>
+                    <br />
+                    
+                    <!-- Tracking post -->
+                    <span>
+                        <a href="https://tracking.post.ir/" target="_blank" 
+                        class="btn btn-outline-light btn-sm rounded-pill px-3 mt-2" 
+                        style="border-color: rgba(255,255,255,0.3); color: #FFFB00; font-size: 0.8rem;">
+                        <i class="fas fa-truck me-1"></i>
+                        سامانه پیگیری مرسولات پستی
+                    </a>
+                    </span>
+                    <!-- Tracking post Pishtaz -->
+                    <span>
+                        <br />
+                        <a href="https://tipaxco.com/tracking" target="_blank" 
+                        class="btn btn-outline-light btn-sm rounded-pill px-3 mt-2" 
+                        style="border-color: rgba(255,255,255,0.3); color: #00AD17; font-size: 0.8rem;">
+                        <i class="fas fa-truck me-1"></i>
+                        سامانه پیگیری پست پیشتاز
+                    </a>
+                    </span>
+                </div>
+            </div>
+                <!-- ===== SOCIAL MEDIA ROW ===== -->
+<div class="row mb-4">
+    <div class="col-12 text-center">
+        <p class="footer-social-label">
+            <i class="fas fa-share-alt me-1"></i>ما را در شبکه‌های اجتماعی دنبال کنید
+        </p>
+        <div class="footer-socials">
+
+            <!-- Instagram -->
+            <a href="https://instagram.com/preastic.tabriz"
+               target="_blank" rel="noopener noreferrer"
+               class="footer-social instagram" aria-label="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+
+            <!-- YouTube -->
+            <a href="https://youtube.com/"
+               target="_blank" rel="noopener noreferrer"
+               class="footer-social youtube" aria-label="YouTube">
+                <i class="fab fa-youtube"></i>
+            </a>
+
+            <!-- LinkedIn -->
+            <a href="https://linkedin.com/company/"
+               target="_blank" rel="noopener noreferrer"
+               class="footer-social linkedin" aria-label="LinkedIn">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+
+            <!-- Twitter / X -->
+            <a href="https://x.com/"
+               target="_blank" rel="noopener noreferrer"
+               class="footer-social twitter" aria-label="Twitter / X">
+                <i class="fab fa-x-twitter"></i>
+            </a>
+
+        </div>
+    </div>
+</div>
+
+                <!-- Center Column: E-NAMAD Logo -->
+                <div class="col-md-14 mb-3 mb-md-0 text-center">
+                <a referrerpolicy='origin' target='_blank' href='https://trustseal.enamad.ir/?id=765183&Code=Y8IrnaHJriC9OYEMsIsgfFbGdCWVMVLf'><img referrerpolicy='origin' src='https://trustseal.enamad.ir/logo.aspx?id=765183&Code=Y8IrnaHJriC9OYEMsIsgfFbGdCWVMVLf' alt='' style='cursor:pointer' code='Y8IrnaHJriC9OYEMsIsgfFbGdCWVMVLf'></a>
+                    <br />
+                </div>
+
+                 <!-- ===== GOOGLE MAPS LOCATION ===== -->
+                 <div class="row mb-4">
+                     <div class="col-12">
+                         <div class="rounded-4 overflow-hidden shadow-sm" style="border: 2px solid rgba(255,255,255,0.1);">
+                             <iframe 
+                                 src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d443.86518631781615!2d46.38876905192717!3d38.061285053410764!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e1!3m2!1sen!2s!4v1789492843966!5m2!1sen!2s"
+                                 width="100%" 
+                                 height="250" 
+                                 style="border:0; display: block;" 
+                                 allowfullscreen="true" 
+                                 loading="lazy" 
+                                 referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+
+        </div>
+        <p class="text-center text-secondary small mt-2 mb-0" style="color: #9CA3AF !important;">
+            آدرس دفتر مرکزی:
+            <br />
+            تبریز - شهرک باغمیشه - کوی گاز - ده‌متری سوم - پلاک 20
+            <br />
+            کد پستی: 5158748538
+        <br />
+        <br />
+            کلیه حقوق مادی و معنوی این سایت برای سایت پریستیک محفوظ است ©
+                        </p>
+        <div class="text-center mt-3">
+    <span class="small" style="color: #6B7280;">
+        Designed and developed by 
+        <a href="https://www.linkedin.com/in/aslanrismani/" 
+           target="_blank" 
+           rel="noopener noreferrer"
+           style="color: #60a5fa; font-weight: 600; text-decoration: none; transition: all 0.3s ease;"
+           onmouseover="this.style.color='#0056D6'; this.style.textShadow='0 0 12px rgba(0,86,214,0.4)';"
+           onmouseout="this.style.color='#60a5fa'; this.style.textShadow='none';">
+            Aslan Rismani
+        </a>
+    </span>
+</div>
+    </div>
+</div>
+        </div>
+    </footer>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

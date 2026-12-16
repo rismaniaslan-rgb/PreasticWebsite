@@ -1,0 +1,159 @@
+﻿@page
+@model ContactModel
+@{
+    ViewData["Title"] = "تماس با اپراتور - ";
+}
+
+<!-- ===== HERO SECTION ===== -->
+<section class="py-5" style="background: linear-gradient(135deg, #0056D6 0%, #003d9e 100%);">
+    <div class="container">
+        <div class="row justify-content-center text-center">
+            <div class="col-lg-8">
+                
+                <h1 class="display-4 fw-bold text-white">
+                    نیاز به راهنمایـی دارید؟<br>
+                    <span style="color: #60a5fa;">با اپراتور ما صحبت کنید</span>
+                </h1>
+                <p class="lead text-white-50 mb-4" style="color: rgba(255,255,255,0.8) !important;">
+                    اگر سوالی دارید، نیاز به مشاوره دارید یا نمی‌دانید از کجا شروع کنید، 
+                    فرم زیر را پر کنید تا اپراتور ما در اسرع وقت با شما تماس بگیرد.
+                </p>
+                <div class="d-flex flex-wrap justify-content-center gap-3">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FORM SECTION ===== -->
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+
+                @if (TempData["SuccessMessage"] != null)
+                {
+                    <div class="alert alert-success text-center p-4 rounded-4" style="border: 2px solid #0056D6; background: #e8f0fe;">
+                        <div style="font-size: 48px;">✅</div>
+                        <h4 class="fw-bold" style="color: #0056D6;">@TempData["SuccessMessage"]</h4>
+                        <p class="text-secondary" style="color: #6B7280 !important;">
+                        </p>
+                        <a href="/" class="btn btn-outline-primary rounded-pill px-4 mt-2">
+                            <i class="fas fa-arrow-right me-2"></i>بازگشت به صفحه اصلی
+                        </a>
+                    </div>
+                }
+                else
+                {
+                    <div class="bg-white p-4 p-md-5 rounded-4 shadow-sm" style="border: 1px solid #E5E7EB;">
+                        <form method="post" enctype="multipart/form-data" class="upload-form">
+                            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                            <!-- Row 1: Name & Phone -->
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label asp-for="Name" class="form-label fw-semibold" style="color: #1E2329;">نام</label>
+                                    <input asp-for="Name" class="form-control rounded-3 p-2" style="border-color: #A1A7B3;" placeholder="مثال: احمد" />
+                                    <span asp-validation-for="Name" class="text-danger small"></span>
+                                </div>
+                                <div class="col-md-6">
+    <label asp-for="LastName" class="form-label fw-semibold" style="color: #1E2329;">نام خانوادگی</label>
+    <input asp-for="LastName" class="form-control rounded-3 p-2" style="border-color: #A1A7B3;" placeholder="مثال: رضایی" />
+    <span asp-validation-for="LastName" class="text-danger small"></span>
+</div>
+                            </div>
+
+                            <!-- Row 2: Last Name & Email -->
+                            <div class="row g-3 mt-3">
+                               <div class="col-md-6">
+                                    <label asp-for="Email" class="form-label fw-semibold" style="color: #1E2329;">ایمیل</label>
+                                    <input asp-for="Email" type="email" class="form-control rounded-3 p-2" style="border-color: #A1A7B3;" placeholder="مثال: info@example.com" dir="ltr" />
+                                    <span asp-validation-for="Email" class="text-danger small"></span>
+                                    <p class="text-muted small mt-1" style="color: #6B7280 !important;">ایمیل خود را وارد کنید تا در صورت عدم دسترسی به شماره تماس، بتوانیم با شما ارتباط بگیریم.</p>
+                                </div>
+                                <div class="col-md-6">
+    <label asp-for="PhoneNumber" class="form-label fw-semibold" style="color: #1E2329;">شماره تماس</label>
+    <input asp-for="PhoneNumber" class="form-control rounded-3 p-2" style="border-color: #A1A7B3;" placeholder="مثال: ۰۹۱۲۳۴۵۶۷۸۹" dir="ltr" maxlength="11" />
+    <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+    <p class="text-muted small mt-1" style="color: #6B7280 !important;">شماره تماس باید ۱۱ رقم و با ۰۹ شروع شود</p>
+</div>
+                            </div>
+
+                            <!-- Row 3: Contact Method -->
+                            <div class="mt-3">
+                                <label asp-for="ContactMethod" class="form-label fw-semibold" style="color: #1E2329;">روش تماس ترجیحی</label>
+                                <select asp-for="ContactMethod" class="form-select rounded-3 p-2" style="border-color: #A1A7B3;">
+                                    <option value="">انتخاب کنید...</option>
+                                    <option value="Call">تماس تلفنی</option>
+                                    <option value="Telegram">تلگرام</option>
+                                    <option value="WhatsApp">واتساپ</option>
+                                </select>
+                                <span asp-validation-for="ContactMethod" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Row 4: Subject -->
+                            <div class="mt-3">
+                                <label asp-for="Subject" class="form-label fw-semibold" style="color: #1E2329;">موضوع</label>
+                                <input asp-for="Subject" class="form-control rounded-3 p-2" style="border-color: #A1A7B3;" placeholder="مثال: مشاوره برای پروژه چاپ سه‌بعدی" />
+                                <span asp-validation-for="Subject" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Row 5: Message -->
+                            <div class="mt-3">
+                                <label asp-for="Message" class="form-label fw-semibold" style="color: #1E2329;">توضیحات</label>
+                                <textarea asp-for="Message" class="form-control rounded-3 p-2" rows="5" style="border-color: #A1A7B3;" placeholder="لطفاً توضیح دهید که چه کمکی از ما نیاز دارید. آیا قطعه خاصی مد نظر دارید؟"></textarea>
+                                <span asp-validation-for="Message" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Row 6: File Upload -->
+                            <div class="mt-3">
+                                <label asp-for="AttachmentFile" class="form-label fw-semibold" style="color: #1E2329;">
+                                    <i class="fas fa-paperclip me-2"></i>ضمیمه (اختیاری)
+                                </label>
+                                <p class="text-muted small mb-2" style="color: #6B7280 !important;">
+                                    اگر تصویر یا فایل مرجعی دارید، می‌توانید آن را آپلود کنید.
+                                </p>
+                                <input asp-for="AttachmentFile" type="file" class="form-control rounded-3 p-2" style="border-color: #A1A7B3;" accept=".jpg,.jpeg,.png,.gif,.webp,.pdf,.doc,.docx" />
+                                <span asp-validation-for="AttachmentFile" class="text-danger small"></span>
+                                <p class="text-muted small mt-1" style="color: #6B7280 !important;">فرمت‌های مجاز: تصاویر، PDF، Word | حداکثر حجم: ۱۰ مگابایت</p>
+                            </div>
+
+                            <!-- Priority Note -->
+                            <div class="alert alert-info mt-3 p-3 rounded-3" style="background: #e8f0fe !important; border: 1px solid #0056D6; color: #1E2329;">
+                                <i class="fas fa-info-circle me-2" style="color: #0056D6;"></i>
+                                <strong>نکته:</strong> اپراتورهای ما بر اساس اولویت درخواست، با شما تماس خواهند گرفت. 
+                                از صبر و شکیبایی شما متشکریم.
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="mt-4">
+                                <button type="submit" class="btn btn-primary btn-lg rounded-pill px-5 w-100" style="background: #0056D6; border-color: #0056D6;">
+                                    <i class="fas fa-headset me-2"></i>درخواست تماس اپراتور
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== ALTERNATIVE: Quick Contact Links ===== -->
+<section class="py-4" style="background: #f8fafc; border-top: 1px solid #E5E7EB;">
+    <div class="container text-center">
+        <p class="text-secondary mb-3" style="color: #6B7280 !important;">در صورت رویارویی با مشکل، با واحد پشتیبانی ارتباط بگیرید:</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+            <a href="https://t.me/preastic" target="_blank" class="btn btn-outline-primary rounded-pill px-4" style="border-color: #0056D6; color: #0056D6;">
+                <i class="fab fa-telegram me-2"></i>تلگرام
+            </a>
+            <a href="https://wa.me/09388062952" target="_blank" class="btn btn-outline-success rounded-pill px-4" style="border-color: #25D366; color: #25D366;">
+                <i class="fab fa-whatsapp me-2"></i>واتساپ
+            </a>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

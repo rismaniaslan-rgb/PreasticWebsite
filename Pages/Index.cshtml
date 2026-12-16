@@ -1,0 +1,435 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "صفحه اصلی - ";
+}
+
+<!-- ============================================
+     HERO SECTION - FULL WIDTH BANNER
+     ============================================ -->
+<section class="hero-banner d-flex align-items-center position-relative" style="
+    background-image: url('/images/ChatGPT Image Jul 29, 2026, 09_29_17 PM.webp');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    min-height: 600px;
+    width: 100%;
+    padding: 200px 0;
+">
+    <!-- Dark Overlay -->
+    <div class="position-absolute top-0 start-0 w-100 h-100" style="
+        background: linear-gradient(135deg, rgba(0, 0, 0, 0.75) 0%, rgb(0, 16, 0, 0.65) 100%);
+        z-index: 1;
+    "></div>
+
+    <!-- Content -->
+    <div class="container position-relative" style="z-index: 2;">
+        <div class="row justify-content-center text-center">
+            <div class="col-lg-8">
+                
+                <h1 class="display-2 fw-bold text-white mb-3" style="text-shadow: 0 4px 30px rgba(0,0,0,0.3);">
+                    <span class="shimmer-text" />ایده‌های دیجیتال خود را</span>
+                    <br>
+                    <span class="shimmer-text">به واقعیت تبدیل کنید</span>
+                </h1>
+                <p class="fs-4 text-white-50 mb-4" style="max-width: 800px; margin: 0 auto;">
+                    از نمونه‌سازی اولیه تا تولید قطعات صنعتی، تزئینی، ماکتی و ... با مواد اولیه مختلف
+                </p>
+                <p class="fs-4 text-white-50 mb-4" style="max-width: 700px; margin: 0 auto;">
+                    ما نسخه فیزیکی ایده‌های شما را در کمترین زمان به دستانتان می‌رسانیم.
+                </p>
+                <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+                    <a href="/Quote" class="btn btn-primary btn-lg rounded-pill px-5" style="
+                        background: #0056D6;
+                        border-color: #0056D6;
+                        box-shadow: 0 8px 32px rgba(0, 86, 214, 0.4);
+                    ">
+                        <i class="fas fa-paper-plane me-2"></i>ارتباط با ما و دریافت قیمت
+                        
+                    </a>
+                    <a href="/About" class="btn btn-outline-light btn-lg rounded-pill px-4" style="
+                        border-color: rgba(255,255,255,0.3);
+                        color: #fffff;
+                    ">
+                        <i class="fas fa-info-circle me-2"></i>داستان ما
+                    </a>
+                </div>
+                <div class="d-flex flex-wrap justify-content-center gap-3 mt-2 text-white small">
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ===== SERVICES PREVIEW ===== -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            
+            <h2 class="display-5 fw-bold" style="color: #1E2329;">چطور می‌توانیم به شما کمک کنیم؟</h2>
+            <p class="text-secondary" style="color: #6B7280 !important; max-width: 700px; margin: 0 auto;">
+                با ارسال نقشه سه بعدی با فرمت‌های STL, OBJ, X3D, 3MF قطعه شما را با توجه به نوع آن، تنظیم و پرینت می‌کنیم.
+                در صورت نداشتن نقشه سه بعدی، اصل قطعه فیزیکی را به آدرس پستی ما ارسال کرده و با همکاران ما در تماس باشید تا نقشه سه بعدی قطعه را طراحی کرده و قطعه را بعد از گرفتن تایید از شما، پرینت کنیم.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Service 1 -->
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden hover-lift">
+                    <!-- Image Header -->
+                    <img src="/images/service-1.png" class="card-img-top" alt="نمونه‌سازی سریع" style="height: 160px; object-fit: cover;" />
+                    <div class="card-body text-center p-4">
+                        <div style="font-size: 40px; color: #0056D6; margin-top: -30px; background: white; display: inline-block; padding: 0 12px;">
+                        </div>
+                        <h4 class="fw-bold mt-2" style="color: #1E2329;">نمونه‌سازی سریع</h4>
+                        <p class="text-secondary" style="color: #6B7280 !important;">
+                            از ایده تا نمونه اولیه در کمتر از ۴۸ ساعت. مناسب برای تست‌های مهندسی.
+                        </p>
+                        
+                    </div>
+                </div>
+            </div>
+            <!-- Service 2 -->
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm rounded-4 hover-lift" style="background: #ffffff;">
+                    <!-- Image Header -->
+                    <img src="/images/service-2.png" class="card-img-top rounded-top-4" alt="مهندسی معکوس" style="height: 160px; object-fit: cover; width: 100%;" />
+
+                    <!-- Body -->
+                    <div class="card-body text-center p-4">
+                        <!-- Floating Icon (Sits on the border) -->
+                        <div style="font-size: 40px; color: #0056D6; margin-top: -30px; background: #ffffff; display: inline-block; padding: 0 15px; border-radius: 12px;">
+                        </div>
+                        <h4 class="fw-bold mt-2" style="color: #1E2329;">مهندسی معکوس</h4>
+                        <p class="text-secondary" style="color: #6B7280 !important;">
+                            قطعه‌ای دارید که دیگر در بازار نیست؟ ما یک کپی دقیق با مواد مقاوم تهیه می‌کنیم.
+                        </p>
+                        
+                    </div>
+                </div>
+            </div>
+            <!-- Service 3 -->
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm rounded-4 hover-lift" style="background: #ffffff;">
+                    <!-- Image Header -->
+                    <img src="/images/service-3.png" class="card-img-top rounded-top-4" alt="چاپ صنعتی" style="height: 160px; object-fit: cover; width: 100%;" />
+
+                    <!-- Body -->
+                    <div class="card-body text-center p-4">
+                        <!-- Floating Icon (Sits on the border) -->
+                        <div style="font-size: 40px; color: #0056D6; margin-top: -30px; background: #ffffff; display: inline-block; padding: 0 15px; border-radius: 12px;">
+                        </div>
+                        <h4 class="fw-bold mt-2" style="color: #1E2329;">چاپ با استاندارد‌های صنعتی</h4>
+                        <p class="text-secondary" style="color: #6B7280 !important;">
+                            چاپ با ABS، PETG، Nylon و PLA. مقاوم در برابر حرارت و ضربه برای مصارف صنعتی.
+                        </p>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ============================================
+     DETAILED SERVICE EXPLANATIONS (Scroll Target)
+     ============================================ -->
+<section class="py-5 section-transparent">
+    <div class="container">
+        <div class="text-center mb-5">
+            <p class="display-6 fw-bold" style="color: #000010 !important; max-width: 1200px; margin: 0 auto;">
+                دقیقا در هر مرحله چی کاری انجام می‌میدیم؟
+                
+            </p>
+        </div>
+
+        <!-- Service 1: Rapid Prototyping -->
+        <div id="service-rapid" class="row align-items-center g-5 mb-5 pb-5" style="border-bottom: 1px solid #E5E7EB;">
+            <div class="col-lg-6">
+                
+                <h2 class="fw-bold" style="color: #1E2329;">نمونه‌سازی سریع (Rapid Prototyping)</h2>
+                <p class="text-secondary" style="color: #6B7280 !important; line-height: 2;">
+                    آیا ایده‌ای دارید که نیاز به تست فیزیکی دارد؟ ما نمونه‌های اولیه را در <strong>کمتر از ۴۸ ساعت</strong>
+                    با دقت بالا و کمترین هزینه ممکن تولید می‌کنیم. این خدمت مخصوص <strong>مهندسان، طراحان صنعتی و استارتاپ‌ها</strong>
+                    است که نیاز به تست عملکرد، ابعاد و زیبایی محصول خود قبل از تولید انبوه دارند.
+                    بیشتر محصولاتی که وارد بازار شده‌اند و همه روزه از آنها استفاده می‌کنیم،
+                    چندین بار مورد آزمایش و نمونه‌سازی واقع شده‌اند.
+                    در بیشتر موارد، این مرحله هزینه زیادی را بر تولید کنندگان متحمل میکنند.
+                    ما توانسته‌ایم با ایجاد فضای اشتراکی با مشتری، مکاتبات آنلاین و حضوری درمورد نقشه سه بعدی قطعات داشته باشیم.
+                    با توجه به سوابق رضایت‌مند مشتریان ما از این روش، بیشتر از پنجاه درصد هزینه‌های نمونه‌سازی قبل از تولید را کاهش داده‌ایم.
+                </p>
+                <div class="row g-3 mt-3">
+                    <div class="col-6">
+                        <div class="bg-white p-3 rounded-3 shadow-sm text-center">
+                            <div style="font-size: 32px; color: #0056D6;">⏱️</div>
+                            <p class="mb-0 fst-normal fw-bold" style="color: #1E2329;">زمان پاسخ‌دهی</p>
+                            <p class="mb-0 small text-secondary">۴۸ ساعت</p>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="bg-white p-3 rounded-3 shadow-sm text-center">
+                            <div style="font-size: 32px; color: #0056D6;">🎯</div>
+                            <p class="mb-0 fst-normal fw-bold" style="color: #1E2329;">دقت پرینت</p>
+                            <p class="mb-0 small text-secondary">۰.۱ میلی‌متر</p>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="bg-white p-3 rounded-3 shadow-sm text-center">
+                            <div style="font-size: 32px; color: #0056D6;">💰</div>
+                            <p class="mb-0 fst-normal fw-bold" style="color: #1E2329;">هزینه‌های تولید و ارسال</p>
+                            <p class="mb-0 small text-secondary">مقرون‌به‌صرفه</p>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="bg-white p-3 rounded-3 shadow-sm text-center">
+                            <div style="font-size: 32px; color: #0056D6;">🔄</div>
+                            <p class="mb-0 fst-normal fw-bold" style="color: #1E2329;"> تکرار روند تولید</p>
+                            <p class="mb-0 small text-secondary">نامحدود</p>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+            <div class="col-lg-6">
+                <img src="/images/Rapid-Prototyping.png" alt="نمونه‌سازی سریع" class="img-fluid rounded-4 shadow-sm" style="width: 100%; height: 300px; object-fit: cover;" />
+            </div>
+        </div>
+
+        <!-- Service 2: Reverse Engineering -->
+        <div id="service-reverse" class="row align-items-center g-5 mb-5 pb-5" style="border-bottom: 1px solid #E5E7EB;">
+            <div class="col-lg-6 order-lg-2">
+                
+                <h2 class="fw-bold" style="color: #1E2329;">مهندسی معکوس (Reverse Engineering)</h2>
+                <p class="text-secondary" style="color: #6B7280 !important; line-height: 2;">
+                    قطعه‌ای دارید که دیگر در بازار موجود نیست یا قیمت خرید آن بسیار بالا است؟
+                    حتی قطعاتی وجود دارند که به دلیل وارداتی بودن، به سختی پیدا می‌شوند و قیمت‌های نجومی دارند!
+                    در این بخش ما نقش‌مان را می‌توانیم به خوبی بازی می‌کنیم. با توجه به نوع کاربرد قطعه شما که می‌تواند از انواع دکوری، تزئینی، صنعتی، مکانیکی و ... باشد،
+                    ما یک <strong>کپی دقیق</strong>
+                    با همان ابعاد و عملکرد، اما با مواد مقاوم‌تر و قیمت بسیار مناسب‌تر، برای شما تولید می‌کنیم.
+                    شما مشتری عزیز میتوانید، تغییرات شخصی سازی خودتان را نیز برای ما اعلام کنید،
+                    تا قطعه را طبق سلیقه خودتان پرینت کنیم.
+                </p>
+                <div class="row g-3 mt-3">
+                    <div class="col-6">
+                        <div class="bg-white p-3 rounded-3 shadow-sm text-center">
+                            <div style="font-size: 32px; color: #0056D6;">📏</div>
+                            <p class="mb-0 fst-normal fw-bold" style="color: #1E2329;">اندازه‌گیری اصولی</p>
+                            <p class="mb-0 small text-secondary">با ابزارهای مخصوص اندازه‌گیری</p>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="bg-white p-3 rounded-3 shadow-sm text-center">
+                            <div style="font-size: 32px; color: #0056D6;">🔩</div>
+                            <p class="mb-0 normal fw-bold" style="color: #1E2329;">مواد مختلف</p>
+                            <p class="mb-0 small text-secondary">برای شرایط متفاوت</p>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="bg-white p-3 rounded-3 shadow-sm text-center">
+                            <div style="font-size: 32px; color: #0056D6;">⏱️</div>
+                            <p class="mb-0 normal fw-bold" style="color: #1E2329;">زمان تحویل</p>
+                            <p class="mb-0 small text-secondary">۳-۵ روز (نبست به نوع قطعه)</p>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="bg-white p-3 rounded-3 shadow-sm text-center">
+                            <div style="font-size: 32px; color: #0056D6;">💡</div>
+                            <p class="mb-0 normal fw-bold" style="color: #1E2329;">کاربرد</p>
+                            <p class="mb-0 small text-secondary">در بیشتر لوازم روزمره خانگی و صنعتی</p>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+            <div class="col-lg-6 order-lg-1">
+                <img src="/images/Reverse-Engineering.png" alt="مهندسی معکوس" class="img-fluid rounded-4 shadow-sm" style="width: 100%; height: 300px; object-fit: cover;" />
+            </div>
+        </div>
+
+        <!-- Service 3: Industrial Printing -->
+        <div id="service-industrial" class="row align-items-center g-5">
+            <div class="col-lg-6">
+                
+                <h2 class="fw-bold" style="color: #1E2329;">چاپ صنعتی با استفاده از مواد مختلف</h2>
+                <p class="text-secondary" style="color: #6B7280 !important; line-height: 2;">
+                    با استفاده از دستگاه‌های پیشرفته FDM و مواد مختلف،
+                    قطعاتی با <strong>مقاومت حرارتی، ضربه‌پذیری و دوام بالا</strong> تولید می‌کنیم.
+                    این مراحل مخصوص <strong>صنایع خودروسازی، شرکت‌های تولیدی، کارگاه‌های صنعتی و تولیدکنندگان تجهیزات صنعتی</strong> می‌باشد.
+                    با اتکا بر تنوع مواد و گرانول پلاستیک‌های متفاوت در کشورمان، ‌می‌توانیم بر اساس نیاز مشتری،
+                    قطعات را از جنس‌هایی که هر کدام شرایط نگهداری به خصوصی دارند را تولید و عرضه کنیم.
+                    در لیست زیر تعدادی از ویژگی‌‌های مواد را مشاهده می‌فرمایید.
+                </p>
+                <div class="row g-3 mt-3">
+                    <div class="col-6">
+                        <div class="bg-white p-3 rounded-3 shadow-sm text-center">
+                            <div style="font-size: 32px; color: #0056D6;">🔥</div>
+                            <p class="mb-0 small fw-bold" style="color: #1E2329;">مقاومت حرارتی</p>
+                            <p class="mb-0 small text-secondary">تا ۱۰۰ درجه بدون تغییر فرم</p>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="bg-white p-3 rounded-3 shadow-sm text-center">
+                            <div style="font-size: 32px; color: #0056D6;">💪</div>
+                            <p class="mb-0 small fw-bold" style="color: #1E2329;">مقاومت ضربه و سایش</p>
+                            <p class="mb-0 small text-secondary">قابل استفاده در دستگاه‌های صنعتی</p>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="bg-white p-3 rounded-3 shadow-sm text-center">
+                            <div style="font-size: 32px; color: #0056D6;">⚖️</div>
+                            <p class="mb-0 small fw-bold" style="color: #1E2329;">وزن</p>
+                            <p class="mb-0 small text-secondary">ایده‌آل و منتسب با قطعه</p>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="bg-white p-3 rounded-3 shadow-sm text-center">
+                            <div style="font-size: 32px; color: #0056D6;">🧪</div>
+                            <p class="mb-0 small fw-bold" style="color: #1E2329;">مواد</p>
+                            <p class="mb-0 small text-secondary">فیلامنت‌هایی از جنس ABS - PLA - PETG و ...</p>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+            <div class="col-lg-6">
+                <img src="/images/Industrial-Printing.png" alt="چاپ صنعتی" class="img-fluid rounded-4 shadow-sm" style="width: 100%; height: 300px; object-fit: cover;" />
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================
+     3D INTERACTIVE SHOWCASE — THE WOW SECTION
+     ============================================ -->
+<section class="py-5 position-relative overflow-hidden" style="background: linear-gradient(135deg, #0a0a1a 0%, #0d1b3e 100%);">
+    
+    <!-- Glowing accent circles -->
+    <div style="position: absolute; top: -100px; right: -100px; width: 400px; height: 400px; background: radial-gradient(circle, rgba(0,86,214,0.25) 0%, transparent 70%); border-radius: 50%; pointer-events: none;"></div>
+    <div style="position: absolute; bottom: -150px; left: -100px; width: 500px; height: 500px; background: radial-gradient(circle, rgba(96,165,250,0.15) 0%, transparent 70%); border-radius: 50%; pointer-events: none;"></div>
+
+    <div class="container position-relative">
+        <div class="text-center mb-4">
+            <h2 class="display-5 fw-bold text-white mb-2">
+                قطعه را <span style="shimmer-text">بچرخانید</span> و از هر زاویه ببینید
+            </h2>
+            <p class="text-white-50 mb-0" style="max-width: 600px; margin: 0 auto;">
+                این یک نمونه واقعی از خروجی چاپ سه‌بعدی ماست. با ماوس آن را بچرخانید، زوم کنید و کیفیت را از نزدیک ببینید.
+            </p>
+        </div>
+
+        <!-- 3D VIEWER -->
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <div class="position-relative rounded-4" style="
+                    background: linear-gradient(145deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%);
+                    border: 1px solid rgba(96,165,250,0.2);
+                    padding: 10px;
+                    box-shadow: 0 30px 80px rgba(0,86,214,0.2);
+                    backdrop-filter: blur(10px);
+                ">
+                    <model-viewer 
+                        src=
+                        alt=
+                        auto-rotate
+                        auto-rotate-delay="1500"
+                        rotation-per-second="12deg"
+                        camera-controls
+                        touch-action="pan-y"
+                        shadow-intensity="1.2"
+                        exposure="1.1"
+                        environment-image="neutral"
+                        style="width: 100%; height: 480px; border-radius: 20px; background: transparent; --poster-color: transparent;">
+                        
+                        <!-- Loading indicator -->
+                        <div slot="progress-bar" class="text-center" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);">
+                            <div class="spinner-border" style="color: #60a5fa;" role="status"></div>
+                            <p class="text-white-50 small mt-2 mb-0">این بخش در حال توسعه می‌باشد و فعلا فعال نیست</p>
+                        </div>
+                    </model-viewer>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ===== CALL TO ACTION ===== -->
+<section class="py-5" style="background: #1E2329;">
+    <div class="container text-center text-white">
+        <h3 class="fw-bold">آماده خرید محصولات آماده هستید؟</h3>
+        <p class="text-secondary mb-4" style="color: #A1A7B3 !important;">
+            برای مشاهده محصولات موجود، به فروشگاه‌های ما سر بزنید
+        </p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+            <a href="https://www.digikala.com/seller/GAWZU/" target="_blank" class="btn btn-outline-light rounded-pill px-5 fw-bold" style="color: #FF0000 ;">
+                <i class=></i>خرید از دیجی‌کالا
+            </a>
+            <a href="https://basalam.com/[YourBasalamName]" target="_blank" class="btn btn-outline-light rounded-pill px-5 fw-bold" style="color: #FF5C35 ;">
+                <i class=></i>خرید از باسلام
+            </a>
+        </div>
+        
+    </div>
+</section>
+
+<!-- ===== ORIGIN STORY ===== -->
+<section class="py-5" style="background: #ffffff;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <h2 class="fw-bold" style="color: #1E2329;">از یک ایده در نمایشگاه تا یک کسب‌وکار پویا</h2>
+                <p class="text-secondary mt-3" style="color: #6B7280 !important; line-height: 2;">
+                    ماجرای ما از آذر ۱۴۰۲ شروع شد، زمانی که در شرکت دمیر به دنبال یک راهکار خلاقانه برای غرفه نمایشگاه بودیم.
+                    یک اهرم ماینکرفت و کارت‌های ویزیت عملی، جرقه‌ای بود که نشان داد بسیاری از صنایع و کسب‌وکارها به قطعات سفارشی
+                   و غیرقابل دسترس نیاز دارند. پس از یک سال برنامه‌ریزی دقیق، در آذر ۱۴۰۳ فعالیت حرفه‌ای خود را آغاز کردیم.
+                </p>
+                <a href="/About" class="btn btn-outline-primary rounded-pill px-4 mt-2">
+                    <i class="fas fa-arrow-left me-2"></i>مشاهده کامل داستان
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+<script>
+    window.addEventListener('scroll', function() {
+        const btn = document.getElementById('backToTop');
+        if (window.scrollY > 500) {
+            btn.style.display = 'Block';
+        } else {
+            btn.style.display = 'none';
+        }
+    });
+
+    // ===== ANIMATED STAT COUNTERS =====
+document.addEventListener('DOMContentLoaded', function () {
+    const statNumbers = document.querySelectorAll('.stat-number');
+    if (statNumbers.length === 0) return;
+
+    const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                const target = parseInt(el.getAttribute('data-target'));
+                const duration = 1800;
+                const stepTime = 16;
+                const steps = duration / stepTime;
+                const increment = target / steps;
+                let current = 0;
+
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        el.textContent = target;
+                        clearInterval(timer);
+                    } else {
+                        el.textContent = Math.floor(current);
+                    }
+                }, stepTime);
+
+                counterObserver.unobserve(el);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    statNumbers.forEach(el => counterObserver.observe(el));
+});
+
+</script>

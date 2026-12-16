@@ -1,0 +1,162 @@
+﻿@page
+@model DashboardModel
+@{
+    ViewData["Title"] = "داشبورد - پریستیک";
+}
+
+<!-- ===== HERO ===== -->
+<section class="py-5" style="background: linear-gradient(135deg, #1E2329 0%, #0056D6 100%);">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-8 text-center text-md-start text-white mb-3 mb-md-0">
+                <span class="badge bg-light text-primary rounded-pill px-3 py-2 mb-2">
+                    <i class="fas fa-user-circle me-2"></i>پنل کاربری
+                </span>
+                <h1 class="display-5 fw-bold mb-2">
+                    خوش آمدید، @Model.CurrentUser?.FirstName عزیز
+                </h1>
+                <p class="text-white-50 mb-0">
+                    اینجا می‌توانید اطلاعات حساب و سفارشات خود را مدیریت کنید.
+                </p>
+            </div>
+            <div class="col-md-4 text-center text-md-end">
+                <a href="/Logout" class="btn btn-outline-light rounded-pill px-4">
+                    <i class="fas fa-sign-out-alt me-2"></i>خروج از حساب
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== DASHBOARD CONTENT ===== -->
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+
+            <!-- ===== LEFT: PROFILE CARD ===== -->
+            <div class="col-lg-4">
+                <div class="bg-white rounded-4 shadow-sm p-4 h-100" style="border: 1px solid #E5E7EB;">
+
+                    <!-- Avatar -->
+                    <div class="text-center mb-3">
+                        <div style="width: 90px; height: 90px; border-radius: 50%; margin: 0 auto; background: linear-gradient(135deg, #0056D6, #3b82f6); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 36px; font-weight: 900; box-shadow: 0 10px 30px rgba(0,86,214,0.3);">
+                            @Model.CurrentUser?.FirstName?.Substring(0, 1).ToUpper()
+                        </div>
+                        <h4 class="fw-bold mt-3 mb-1" style="color: #1E2329;">
+                            @Model.CurrentUser?.FullName
+                        </h4>
+                        <span class="badge rounded-pill px-3 py-2" style="background: #e8f0fe; color: #0056D6;">
+                            <i class="fas fa-user-check me-1"></i>کاربر فعال
+                        </span>
+                    </div>
+
+                    <hr style="border-color: #E5E7EB;" />
+
+                    <!-- Profile Details -->
+                    <div class="mb-3">
+                        <p class="mb-2 d-flex align-items-center flex-wrap gap-2" style="color: #1E2329;">
+    <i class="fas fa-envelope me-2" style="color: #0056D6; width: 20px;"></i>
+    <span class="small text-muted" style="color: #6B7280;">ایمیل:</span>
+    <span dir="ltr" class="fw-semibold">@Model.CurrentUser?.Email</span>
+    @if (Model.CurrentUser?.EmailVerified == true)
+    {
+        <span class="btn-verify-pill verified">
+            <i class="fas fa-check-circle"></i>تایید شده
+        </span>
+    }
+    else
+    {
+        <button type="button" class="btn-verify-pill" data-verify-email>
+            <i class="fas fa-shield-alt"></i>تایید ایمیل
+        </button>
+    }
+</p>
+                        <p class="mb-2 d-flex align-items-center" style="color: #1E2329;">
+                            <i class="fas fa-phone me-2" style="color: #0056D6; width: 20px;"></i>
+                            <span class="small text-muted me-2" style="color: #6B7280;">تماس:</span>
+                            <span dir="ltr" class="fw-semibold">@Model.CurrentUser?.PhoneNumber</span>
+                        </p>
+                        <p class="mb-2 d-flex align-items-start" style="color: #1E2329;">
+                            <i class="fas fa-map-marker-alt me-2" style="color: #0056D6; width: 20px; margin-top: 4px;"></i>
+                            <span class="small text-muted me-2" style="color: #6B7280;">آدرس:</span>
+                            <span class="fw-semibold">@Model.CurrentUser?.Address</span>
+                        </p>
+                        @if (Model.CurrentUser?.BirthDate != null)
+                        {
+                            <p class="mb-2 d-flex align-items-center" style="color: #1E2329;">
+                                <i class="fas fa-birthday-cake me-2" style="color: #0056D6; width: 20px;"></i>
+                                <span class="small text-muted me-2" style="color: #6B7280;">تولد:</span>
+                                <span dir="ltr" class="fw-semibold">@Model.CurrentUser.BirthDate.Value.ToString("yyyy/MM/dd")</span>
+                            </p>
+                        }
+                        <p class="mb-0 d-flex align-items-center" style="color: #1E2329;">
+                            <i class="fas fa-calendar-alt me-2" style="color: #0056D6; width: 20px;"></i>
+                            <span class="small text-muted me-2" style="color: #6B7280;">عضویت:</span>
+                            <span dir="ltr" class="fw-semibold">@Model.CurrentUser?.CreatedAt.ToString("yyyy/MM/dd")</span>
+                        </p>
+                    </div>
+
+                    <!-- Edit Button (will work in Phase 5) -->
+                    <a href="/Profile" class="btn btn-primary rounded-pill w-100" style="background: #0056D6; border-color: #0056D6;">
+                        <i class="fas fa-user-edit me-2"></i>ویرایش اطلاعات
+                    </a>
+                </div>
+            </div>
+
+            <!-- ===== RIGHT: ORDERS + QUICK ACTIONS ===== -->
+            <div class="col-lg-8">
+
+                <!-- Quick Actions -->
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <a href="/Quote" class="text-decoration-none">
+                            <div class="bg-white rounded-4 shadow-sm p-3 text-center" style="border: 1px solid #E5E7EB; transition: all 0.3s ease;">
+                                <i class="fas fa-paper-plane" style="font-size: 28px; color: #0056D6;"></i>
+                                <h6 class="fw-bold mt-2 mb-0" style="color: #1E2329;">درخواست قیمت جدید</h6>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-4">
+                        <a href="/Contact" class="text-decoration-none">
+                            <div class="bg-white rounded-4 shadow-sm p-3 text-center" style="border: 1px solid #E5E7EB;">
+                                <i class="fas fa-headset" style="font-size: 28px; color: #0056D6;"></i>
+                                <h6 class="fw-bold mt-2 mb-0" style="color: #1E2329;">تماس با اپراتور</h6>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-4">
+                        <a href="/Profile" class="text-decoration-none">
+                            <div class="bg-white rounded-4 shadow-sm p-3 text-center" style="border: 1px solid #E5E7EB;">
+                                <i class="fas fa-cog" style="font-size: 28px; color: #0056D6;"></i>
+                                <h6 class="fw-bold mt-2 mb-0" style="color: #1E2329;">تنظیمات حساب</h6>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Order History -->
+                <div class="bg-white rounded-4 shadow-sm p-4" style="border: 1px solid #E5E7EB;">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <h5 class="fw-bold mb-0" style="color: #1E2329;">
+                            <i class="fas fa-box me-2" style="color: #0056D6;"></i>
+                            سفارشات من
+                        </h5>
+                        <span class="badge rounded-pill" style="background: #e8f0fe; color: #0056D6;">0 سفارش</span>
+                    </div>
+
+                    <div class="text-center py-5">
+                        <i class="fas fa-box-open" style="font-size: 56px; color: #A1A7B3;"></i>
+                        <h6 class="fw-bold mt-3" style="color: #1E2329;">هنوز سفارشی ثبت نکرده‌اید</h6>
+                        <p class="text-secondary small" style="color: #6B7280 !important;">
+                            برای ثبت اولین سفارش، روی دکمه زیر کلیک کنید.
+                        </p>
+                        <a href="/Quote" class="btn btn-primary rounded-pill px-4 mt-2" style="background: #0056D6; border-color: #0056D6;">
+                            <i class="fas fa-plus me-2"></i>ثبت سفارش جدید
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>

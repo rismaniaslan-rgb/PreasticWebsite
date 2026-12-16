@@ -1,0 +1,180 @@
+﻿@page
+@model AdminModel
+@{
+    ViewData["Title"] = "مدیریت قیمت‌ها - پریستیک";
+}
+
+<!-- ===== HERO ===== -->
+<section class="py-5" style="background: linear-gradient(135deg, #1E2329 0%, #0056D6 100%);">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-8 text-center text-md-start text-white mb-3 mb-md-0">
+                <span class="badge bg-light text-primary rounded-pill px-3 py-2 mb-2">
+                    <i class="fas fa-cog me-2"></i>پنل مدیریت
+                </span>
+                <h1 class="display-5 fw-bold mb-2">مدیریت قیمت‌های فیلامنت</h1>
+                <p class="text-white-50 mb-0">
+                    قیمت‌ها در ماشین حساب قیمت و پیش‌فاکتور مشتریان استفاده می‌شوند.
+                </p>
+            </div>
+            <div class="col-md-4 text-center text-md-end">
+                <a href="/Logout" class="btn btn-outline-light rounded-pill px-4">
+                    <i class="fas fa-sign-out-alt me-2"></i>خروج از حساب
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FORM ===== -->
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+
+                @if (TempData["SuccessMessage"] != null)
+                {
+                    <div class="alert alert-success text-center p-4 rounded-4" style="border: 2px solid #0056D6; background: #e8f0fe;">
+                        <div style="font-size: 42px;">✅</div>
+                        <h5 class="fw-bold" style="color: #0056D6; margin-top: 10px;">@TempData["SuccessMessage"]</h5>
+                        @if (Model.LastUpdated.HasValue)
+                        {
+                            <p class="small mb-0" style="color: #6B7280;">
+                                آخرین به‌روزرسانی: <span dir="ltr">@Model.LastUpdated.Value.ToString("yyyy/MM/dd HH:mm")</span>
+                            </p>
+                        }
+                    </div>
+                }
+
+                <div class="bg-white p-4 p-md-5 rounded-4 shadow-sm" style="border: 1px solid #E5E7EB;">
+                    <form method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <!-- PLA -->
+                        <div class="card mb-4 border-0 shadow-sm rounded-4">
+                            <div class="card-body p-4">
+                                <h5 class="fw-bold mb-3" style="color: #1E2329;">
+                                    <span style="display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #00C853; margin-right: 10px;"></span>
+                                    PLA
+                                </h5>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label asp-for="PLAPrice" class="form-label fw-semibold" style="color: #1E2329;">قیمت هر ۱ کیلوگرم (ریال)</label>
+                                        <input asp-for="PLAPrice" class="form-control rounded-3 p-2" style="border-color: #A1A7B3;" dir="ltr" />
+                                        <span asp-validation-for="PLAPrice" class="text-danger small"></span>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label asp-for="PLASetupFee" class="form-label fw-semibold" style="color: #1E2329;">هزینه راه‌اندازی (ریال)</label>
+                                        <input asp-for="PLASetupFee" class="form-control rounded-3 p-2" style="border-color: #A1A7B3;" dir="ltr" />
+                                        <span asp-validation-for="PLASetupFee" class="text-danger small"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ABS -->
+                        <div class="card mb-4 border-0 shadow-sm rounded-4">
+                            <div class="card-body p-4">
+                                <h5 class="fw-bold mb-3" style="color: #1E2329;">
+                                    <span style="display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #FF6D00; margin-right: 10px;"></span>
+                                    ABS
+                                </h5>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label asp-for="ABSPrice" class="form-label fw-semibold" style="color: #1E2329;">قیمت هر ۱ کیلوگرم (ریال)</label>
+                                        <input asp-for="ABSPrice" class="form-control rounded-3 p-2" style="border-color: #A1A7B3;" dir="ltr" />
+                                        <span asp-validation-for="ABSPrice" class="text-danger small"></span>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label asp-for="ABSSetupFee" class="form-label fw-semibold" style="color: #1E2329;">هزینه راه‌اندازی (ریال)</label>
+                                        <input asp-for="ABSSetupFee" class="form-control rounded-3 p-2" style="border-color: #A1A7B3;" dir="ltr" />
+                                        <span asp-validation-for="ABSSetupFee" class="text-danger small"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- PETG -->
+                        <div class="card mb-4 border-0 shadow-sm rounded-4">
+                            <div class="card-body p-4">
+                                <h5 class="fw-bold mb-3" style="color: #1E2329;">
+                                    <span style="display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #2962FF; margin-right: 10px;"></span>
+                                    PETG
+                                </h5>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label asp-for="PETGPrice" class="form-label fw-semibold" style="color: #1E2329;">قیمت هر ۱ کیلوگرم (ریال)</label>
+                                        <input asp-for="PETGPrice" class="form-control rounded-3 p-2" style="border-color: #A1A7B3;" dir="ltr" />
+                                        <span asp-validation-for="PETGPrice" class="text-danger small"></span>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label asp-for="PETGSetupFee" class="form-label fw-semibold" style="color: #1E2329;">هزینه راه‌اندازی (ریال)</label>
+                                        <input asp-for="PETGSetupFee" class="form-control rounded-3 p-2" style="border-color: #A1A7B3;" dir="ltr" />
+                                        <span asp-validation-for="PETGSetupFee" class="text-danger small"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Nylon -->
+                        <div class="card mb-4 border-0 shadow-sm rounded-4">
+                            <div class="card-body p-4">
+                                <h5 class="fw-bold mb-3" style="color: #1E2329;">
+                                    <span style="display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #D500F9; margin-right: 10px;"></span>
+                                    نایلون
+                                </h5>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label asp-for="NylonPrice" class="form-label fw-semibold" style="color: #1E2329;">قیمت هر ۱ کیلوگرم (ریال)</label>
+                                        <input asp-for="NylonPrice" class="form-control rounded-3 p-2" style="border-color: #A1A7B3;" dir="ltr" />
+                                        <span asp-validation-for="NylonPrice" class="text-danger small"></span>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label asp-for="NylonSetupFee" class="form-label fw-semibold" style="color: #1E2329;">هزینه راه‌اندازی (ریال)</label>
+                                        <input asp-for="NylonSetupFee" class="form-control rounded-3 p-2" style="border-color: #A1A7B3;" dir="ltr" />
+                                        <span asp-validation-for="NylonSetupFee" class="text-danger small"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Global Settings -->
+                        <div class="card mb-4 border-0 shadow-sm rounded-4" style="border: 2px solid #0056D6 !important;">
+                            <div class="card-body p-4">
+                                <h5 class="fw-bold mb-3" style="color: #1E2329;">
+                                    <i class="fas fa-sliders-h me-2" style="color: #0056D6;"></i>
+                                    تنظیمات عمومی
+                                </h5>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label asp-for="HourlyRate" class="form-label fw-semibold" style="color: #1E2329;">نرخ هر ساعت چاپ (ریال)</label>
+                                        <input asp-for="HourlyRate" class="form-control rounded-3 p-2" style="border-color: #A1A7B3;" dir="ltr" />
+                                        <span asp-validation-for="HourlyRate" class="text-danger small"></span>
+                                        <p class="text-muted small mt-1" style="color: #6B7280 !important;">هزینه برق، استهلاک و نیروی کار</p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label asp-for="FilamentMarkup" class="form-label fw-semibold" style="color: #1E2329;">درصد سود فیلامنت</label>
+                                        <input asp-for="FilamentMarkup" class="form-control rounded-3 p-2" style="border-color: #A1A7B3;" dir="ltr" />
+                                        <span asp-validation-for="FilamentMarkup" class="text-danger small"></span>
+                                        <p class="text-muted small mt-1" style="color: #6B7280 !important;">مثلاً ۲۰ = ۲۰٪ سود روی فیلامنت</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Save -->
+                        <div class="mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-pill px-5 w-100" style="background: #0056D6; border-color: #0056D6;">
+                                <i class="fas fa-save me-2"></i>ذخیره قیمت‌ها
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

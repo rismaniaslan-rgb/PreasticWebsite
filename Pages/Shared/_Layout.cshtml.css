@@ -1,0 +1,190 @@
+﻿/* Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
+for details on configuring this project to bundle and minify static web assets. */
+
+a.navbar-brand {
+  white-space: normal;
+  text-align: center;
+  word-break: break-all;
+}
+
+a {
+  color: #0077cc;
+}
+
+.btn-primary {
+  color: #fff;
+  background-color: #1b6ec2;
+  border-color: #1861ac;
+}
+
+.nav-pills .nav-link.active, .nav-pills .show > .nav-link {
+  color: #fff;
+  background-color: #1b6ec2;
+  border-color: #1861ac;
+}
+
+.border-top {
+  border-top: 1px solid #e5e5e5;
+}
+.border-bottom {
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.box-shadow {
+  box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
+}
+
+button.accept-policy {
+  font-size: 1rem;
+  line-height: inherit;
+}
+
+.footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  white-space: nowrap;
+  line-height: 60px;
+}
+/* ============================================
+   SOCIAL MEDIA ICONS - FOOTER
+   ============================================ */
+
+.social-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    font-size: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.social-icon:hover {
+    transform: translateY(-4px) scale(1.1);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Individual Platform Colors on Hover */
+.social-icon.instagram:hover {
+    background: #E4405F;
+    color: #ffffff;
+    border-color: #E4405F;
+    box-shadow: 0 8px 30px rgba(228, 64, 95, 0.4);
+}
+
+.social-icon.youtube:hover {
+    background: #FF0000;
+    color: #ffffff;
+    border-color: #FF0000;
+    box-shadow: 0 8px 30px rgba(255, 0, 0, 0.4);
+}
+
+.social-icon.telegram:hover {
+    background: #0088cc;
+    color: #ffffff;
+    border-color: #0088cc;
+    box-shadow: 0 8px 30px rgba(0, 136, 204, 0.4);
+}
+
+.social-icon.aparat:hover {
+    background: #E52B3D;
+    color: #ffffff;
+    border-color: #E52B3D;
+    box-shadow: 0 8px 30px rgba(229, 43, 61, 0.4);
+}
+
+.social-icon.linkedin:hover {
+    background: #0077B5;
+    color: #ffffff;
+    border-color: #0077B5;
+    box-shadow: 0 8px 30px rgba(0, 119, 181, 0.4);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .social-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 15px;
+    }
+    .social-icon:hover {
+        transform: translateY(-2px) scale(1.05);
+    }
+}
+/* ============================================
+   SOCIAL MEDIA ICONS - FOOTER
+   ============================================ */
+
+.social-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    font-size: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.social-icon:hover {
+    transform: translateY(-4px) scale(1.1);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Individual Platform Colors on Hover */
+.social-icon.instagram:hover {
+    background: #E4405F;
+    color: #ffffff;
+    border-color: #E4405F;
+    box-shadow: 0 8px 30px rgba(228, 64, 95, 0.4);
+}
+
+.social-icon.youtube:hover {
+    background: #FF0000;
+    color: #ffffff;
+    border-color: #FF0000;
+    box-shadow: 0 8px 30px rgba(255, 0, 0, 0.4);
+}
+
+.social-icon.telegram:hover {
+    background: #0088cc;
+    color: #ffffff;
+    border-color: #0088cc;
+    box-shadow: 0 8px 30px rgba(0, 136, 204, 0.4);
+}
+
+.social-icon.aparat:hover {
+    background: #E52B3D;
+    color: #ffffff;
+    border-color: #E52B3D;
+    box-shadow: 0 8px 30px rgba(229, 43, 61, 0.4);
+}
+
+.social-icon.linkedin:hover {
+    background: #0077B5;
+    color: #ffffff;
+    border-color: #0077B5;
+    box-shadow: 0 8px 30px rgba(0, 119, 181, 0.4);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .social-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 15px;
+    }
+    .social-icon:hover {
+        transform: translateY(-2px) scale(1.05);
+    }
+}

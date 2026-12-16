@@ -1,0 +1,120 @@
+﻿@page
+@model LoginModel
+@{
+    ViewData["Title"] = "ورود - ";
+}
+
+<!-- ===== HERO ===== -->
+<section class="py-5" style="background: linear-gradient(135deg, #1E2329 0%, #0056D6 100%);">
+    <div class="container text-center text-white">
+        <span class="badge bg-light text-primary rounded-pill px-3 py-2 mb-3">
+            <i class="fas fa-sign-in-alt me-2"></i>ورود
+        </span>
+        <h1 class="display-4 fw-bold">خوش آمدید</h1>
+        <p class="lead text-white-50 mb-4">
+            برای دسترسی به پنل کاربری خود، وارد شوید.
+        </p>
+    </div>
+</section>
+
+<!-- ===== FORM ===== -->
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+
+                @if (Model.IsLockedOut)
+{
+    <div class="alert text-center p-4 rounded-4 mb-3" style="border: 2px solid #dc3545; background: #f8d7da;">
+        <div style="font-size: 42px; color: #dc3545;">
+            <i class="fas fa-lock"></i>
+        </div>
+        <h5 class="fw-bold mt-2 mb-1" style="color: #dc3545;">حساب کاربری موقتاً قفل شده است</h5>
+        <p class="mb-0 small" style="color: #842029;">
+            لطفاً <strong>@Model.LockoutMinutesLeft دقیقه</strong> دیگر دوباره تلاش کنید.
+        </p>
+    </div>
+}
+                @if (TempData["ErrorMessage"] != null)
+                {
+                    <div class="alert alert-danger text-center p-4 rounded-4" style="border: 2px solid #dc3545; background: #f8d7da;">
+                        <div style="font-size: 32px;">❌</div>
+                        <h5 class="fw-bold" style="color: #dc3545; margin-top: 10px;">@TempData["ErrorMessage"]</h5>
+                    </div>
+                }
+
+                @if (TempData["SuccessMessage"] != null)
+                {
+                    <div class="alert alert-success text-center p-4 rounded-4" style="border: 2px solid #0056D6; background: #e8f0fe;">
+                        <div style="font-size: 32px;">✅</div>
+                        <h5 class="fw-bold" style="color: #0056D6; margin-top: 10px;">@TempData["SuccessMessage"]</h5>
+                    </div>
+                }
+
+                <div class="bg-white p-4 p-md-5 rounded-4 shadow-sm" style="border: 1px solid #E5E7EB;">
+                    <form method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label fw-semibold" style="color: #1E2329;">ایمیل</label>
+                            <input asp-for="Email" type="email" class="form-control rounded-3 p-2" style="border-color: #A1A7B3;" placeholder="info@example.com" dir="ltr" autocomplete="username" />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Password -->
+                        <div class="mb-3">
+                            <label asp-for="Password" class="form-label fw-semibold" style="color: #1E2329;">رمز عبور</label>
+                            <input asp-for="Password" type="password" class="form-control rounded-3 p-2" style="border-color: #A1A7B3;" placeholder="••••••••" dir="ltr" autocomplete="current-password" />
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+                        <div class="text-end mt-1">
+    <a href="/ForgotPassword" class="small fw-semibold" style="color: #0056D6; text-decoration: none;">
+        رمز عبور را فراموش کرده‌اید؟
+    </a>
+</div>
+
+<!-- ===== CAPTCHA ===== -->
+<div class="captcha-wrapper">
+    <label class="form-label fw-semibold" style="color: #1E2329;">
+        <i class="fas fa-shield-alt me-1" style="color: #0056D6;"></i>سوال امنیتی
+    </label>
+    <div class="captcha-box">
+        <span class="captcha-question" id="captchaQuestion">@Model.Challenge.Question</span>
+        <button type="button" class="captcha-refresh" id="captchaRefresh" aria-label="تغییر سوال">
+            <i class="fas fa-sync-alt"></i>
+        </button>
+    </div>
+    <input type="hidden" asp-for="CaptchaId" id="captchaId" value="@Model.Challenge.Id" />
+    <input asp-for="CaptchaAnswer" id="captchaAnswer" type="text" class="form-control rounded-3 p-2 mt-2"
+           style="border-color: #A1A7B3;" placeholder="پاسخ را وارد کنید" dir="ltr"
+           autocomplete="off" inputmode="numeric" />
+    <span asp-validation-for="CaptchaAnswer" class="text-danger small"></span>
+</div>
+
+                        <!-- Submit -->
+                        <div class="mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-pill px-5 w-100" style="background: #0056D6; border-color: #0056D6;">
+                                <i class="fas fa-sign-in-alt me-2"></i>ورود
+                            </button>
+                        </div>
+
+                        <!-- Register link -->
+                        <div class="text-center mt-3">
+                            <p class="text-secondary small mb-0" style="color: #6B7280 !important;">
+                                حساب کاربری ندارید؟
+                                <a href="/Register" class="fw-bold" style="color: #0056D6; text-decoration: none;">
+                                    ثبت‌نام کنید
+                                </a>
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

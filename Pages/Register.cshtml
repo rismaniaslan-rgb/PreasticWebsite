@@ -1,0 +1,174 @@
+﻿@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "عضویت - ";
+}
+
+<!-- ===== HERO ===== -->
+<section class="py-5" style="background: linear-gradient(135deg, #1E2329 0%, #0056D6 100%);">
+    <div class="container">
+        <div class="row justify-content-center text-center">
+            <div class="col-lg-8">
+                <span class="badge bg-light text-primary rounded-pill px-3 py-2 mb-3">
+                    <i class="fas fa-user-plus me-2"></i>عضویت
+                </span>
+                <h1 class="display-4 fw-bold text-white">ایجاد حساب کاربری</h1>
+                <p class="lead text-white-50 mb-4">
+                    با ثبت‌نام در پریستیک، سفارشات خود را پیگیری کنید و از خدمات ویژه بهره‌مند شوید.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FORM ===== -->
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+
+                @if (TempData["SuccessMessage"] != null)
+                {
+                    <div class="alert alert-success text-center p-4 rounded-4" style="border: 2px solid #0056D6; background: #e8f0fe;">
+                        <div style="font-size: 48px;">✅</div>
+                        <h4 class="fw-bold" style="color: #0056D6;">@TempData["SuccessMessage"]</h4>
+                        <p class="text-secondary" style="color: #6B7280 !important;">
+                            اکنون می‌توانید با ایمیل و رمز عبور خود وارد شوید.
+                        </p>
+                    </div>
+                }
+                else
+                {
+                    <div class="bg-white p-4 p-md-5 rounded-4 shadow-sm" style="border: 1px solid #E5E7EB;">
+                        <form method="post">
+                            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                            <!-- Row 1: First Name + Last Name -->
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label asp-for="FirstName" class="form-label fw-semibold" style="color: #1E2329;">نام</label>
+                                    <input asp-for="FirstName" class="form-control rounded-3 p-2" style="border-color: #A1A7B3;" placeholder="مثال: احمد" />
+                                    <span asp-validation-for="FirstName" class="text-danger small"></span>
+                                </div>
+                                <div class="col-md-6">
+                                    <label asp-for="LastName" class="form-label fw-semibold" style="color: #1E2329;">نام خانوادگی</label>
+                                    <input asp-for="LastName" class="form-control rounded-3 p-2" style="border-color: #A1A7B3;" placeholder="مثال: رضایی" />
+                                    <span asp-validation-for="LastName" class="text-danger small"></span>
+                                </div>
+                            </div>
+
+                            <!-- Row 2: Email + Phone -->
+                            <div class="row g-3 mt-3">
+                                <div class="col-md-6">
+                                    <label asp-for="Email" class="form-label fw-semibold" style="color: #1E2329;">ایمیل</label>
+                                    <input asp-for="Email" type="email" class="form-control rounded-3 p-2" style="border-color: #A1A7B3;" placeholder="info@example.com" dir="ltr" />
+                                    <span asp-validation-for="Email" class="text-danger small"></span>
+                                    <p class="text-muted small mt-1" style="color: #6B7280 !important;">ایمیل شما به عنوان نام کاربری استفاده می‌شود</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <label asp-for="PhoneNumber" class="form-label fw-semibold" style="color: #1E2329;">شماره تماس</label>
+                                    <input asp-for="PhoneNumber" class="form-control rounded-3 p-2" style="border-color: #A1A7B3;" placeholder="09123456789" dir="ltr" maxlength="11" />
+                                    <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+                                </div>
+                            </div>
+
+                            <!-- Row 3: Address + Birthdate -->
+                            <div class="row g-3 mt-3">
+                                <div class="col-md-8">
+                                    <label asp-for="Address" class="form-label fw-semibold" style="color: #1E2329;">آدرس</label>
+                                    <input asp-for="Address" class="form-control rounded-3 p-2" style="border-color: #A1A7B3;" placeholder="تهران، خیابان انقلاب، پلاک ۱۲۳" />
+                                    <span asp-validation-for="Address" class="text-danger small"></span>
+                                </div>
+                                <div class="col-md-4">
+                                    <label asp-for="BirthDate" class="form-label fw-semibold" style="color: #1E2329;">تاریخ تولد (اختیاری)</label>
+                                    <input asp-for="BirthDate" type="date" class="form-control rounded-3 p-2" style="border-color: #A1A7B3;" dir="ltr" />
+                                    <span asp-validation-for="BirthDate" class="text-danger small"></span>
+                                </div>
+                            </div>
+
+                            <!-- Row: Password + Confirm -->
+<div class="row g-3 mt-3">
+    <div class="col-md-6">
+        <label asp-for="Password" class="form-label fw-semibold" style="color: #1E2329;">رمز عبور</label>
+        <div class="password-wrapper">
+            <input asp-for="Password" id="Password" type="password" class="form-control rounded-3 p-2"
+                   style="border-color: #A1A7B3;" placeholder="••••••••" dir="ltr"
+                   data-password-strength="pwdStrength" autocomplete="new-password" />
+            <button type="button" class="password-toggle" data-target="Password" aria-label="نمایش رمز">
+                <i class="fas fa-eye"></i>
+            </button>
+        </div>
+        <span asp-validation-for="Password" class="text-danger small"></span>
+
+        <!-- Strength Meter -->
+        <div class="password-strength" id="pwdStrength" data-score="0">
+            <div class="password-strength-bar">
+                <div class="seg"></div>
+                <div class="seg"></div>
+                <div class="seg"></div>
+                <div class="seg"></div>
+            </div>
+            <div class="password-strength-label">رمز عبور را وارد کنید</div>
+            <div class="password-strength-hint">
+                حداقل ۶ کاراکتر، ترکیب حروف بزرگ، کوچک و اعداد برای امنیت بیشتر
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="ConfirmPassword" class="form-label fw-semibold" style="color: #1E2329;">تکرار رمز عبور</label>
+        <div class="password-wrapper">
+            <input asp-for="ConfirmPassword" id="ConfirmPassword" type="password" class="form-control rounded-3 p-2"
+                   style="border-color: #A1A7B3;" placeholder="••••••••" dir="ltr"
+                   autocomplete="new-password" />
+            <button type="button" class="password-toggle" data-target="ConfirmPassword" aria-label="نمایش رمز">
+                <i class="fas fa-eye"></i>
+            </button>
+        </div>
+        <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+    </div>
+</div>
+<!-- ===== CAPTCHA ===== -->
+<div class="captcha-wrapper">
+    <label class="form-label fw-semibold" style="color: #1E2329;">
+        <i class="fas fa-shield-alt me-1" style="color: #0056D6;"></i>سوال امنیتی
+    </label>
+    <div class="captcha-box">
+        <span class="captcha-question" id="captchaQuestion">@Model.Challenge.Question</span>
+        <button type="button" class="captcha-refresh" id="captchaRefresh" aria-label="تغییر سوال">
+            <i class="fas fa-sync-alt"></i>
+        </button>
+    </div>
+    <input type="hidden" asp-for="CaptchaId" id="captchaId" value="@Model.Challenge.Id" />
+    <input asp-for="CaptchaAnswer" id="captchaAnswer" type="text" class="form-control rounded-3 p-2 mt-2"
+           style="border-color: #A1A7B3;" placeholder="پاسخ را وارد کنید" dir="ltr"
+           autocomplete="off" inputmode="numeric" />
+    <span asp-validation-for="CaptchaAnswer" class="text-danger small"></span>
+</div>
+                            <!-- Submit -->
+                            <div class="mt-4">
+                                <button type="submit" class="btn btn-primary btn-lg rounded-pill px-5 w-100" style="background: #0056D6; border-color: #0056D6;">
+                                    <i class="fas fa-user-plus me-2"></i>ثبت‌نام
+                                </button>
+                            </div>
+
+                            <!-- Login link -->
+                            <div class="text-center mt-3">
+                                <p class="text-secondary small mb-0" style="color: #6B7280 !important;">
+                                    قبلاً ثبت‌نام کرده‌اید؟
+                                    <a href="/Login" class="fw-bold" style="color: #0056D6; text-decoration: none;">
+                                        وارد شوید
+                                    </a>
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
